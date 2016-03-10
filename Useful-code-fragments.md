@@ -25,3 +25,18 @@ if (child_pid>0) // This is parent process
 else if (child_pid==0) // This is child process 
     printf (“I’m child process: x=%d\n”, x);
 ```
+
+## Execute some other program in child process
+
+```
+pid_t child_pid;
+int x=1;
+child_pid=fork (); if (child_pid>0)
+    /* This is parent process */ 
+    printf (“I’m parent process: x=%d\n”, x); 
+else if (child_pid==0) {
+    /* This is child process */
+    execv (“/bin/ls”, “ls”, “–l”, NULL);
+    printf (“I’m child process: x=%d\n”, x); 
+}
+```
