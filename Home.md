@@ -34,7 +34,15 @@ Good practice example: See parallel merge sort code from stack exchange.
 
 # Pipe
 
+The parent needs to empty the pipe before _wait_. This is because the pipe can only fit 8kb. If the pipe was full, but there was still data to be input, there would be **deadlock**. 
 
+we try:
+1. fork() to create children
+2. Each process carries out word count
+3. Parent waits for children
+4. for loop to read file descriptors (this will not work with pipe overflow)
+
+So the pipe needs to be empty before more data is put in. 
 
 
 
