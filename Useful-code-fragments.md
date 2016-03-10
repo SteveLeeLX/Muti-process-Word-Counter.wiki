@@ -1,4 +1,3 @@
-
 ## Create new process by **fork()**
 
 Value returned by fork is different for each process
@@ -31,7 +30,8 @@ else if (child_pid==0) // This is child process
 ```
 pid_t child_pid;
 int x=1;
-child_pid=fork (); if (child_pid>0)
+child_pid=fork (); 
+if (child_pid>0)
     /* This is parent process */ 
     printf (“I’m parent process: x=%d\n”, x); 
 else if (child_pid==0) {
@@ -39,4 +39,27 @@ else if (child_pid==0) {
     execv (“/bin/ls”, “ls”, “–l”, NULL);
     printf (“I’m child process: x=%d\n”, x); 
 }
+```
+
+## Waiting for a Child by **wait()** or **waitpid()**
+
+The parent **suspends** execution when wait()
+wait() returns when a child exits
+  * Returns pid of exited child
+  * status is pointer to child’s exit status
+
+```
+pid_t wait (int *status);
+```
+waitpid()
+* pid: process id of specific child
+* status: exit status of child
+* opt: WNOHANG means no waiting, return 0 if child still running
+
+```
+pid_t waitpid (pid_t pid, int *status, int opt);
+```
+Group pid
+```
+waitpid (-group_pid, NULL, 0);
 ```
