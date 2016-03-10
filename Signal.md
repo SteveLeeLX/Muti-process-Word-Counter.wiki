@@ -72,7 +72,8 @@ Realtime Signal Handler
 
 ```
 void func(int signo, siginfo_t *info,
-           void *context)```
+           void *context)
+```
 
 Parameters:
  * signo: Signal number
@@ -85,7 +86,8 @@ siginfo_t:
     * By a user process using kill
     * Using sigqueue
     * Timer, asynchronous I/O, etc.
- * si_value: Data generated with the signal   Union of int and (void *)
+ * si_value: Data generated with the signal   
+    * Union of int and (void *)
 
 ### Demo code for realtime signal handler
 
