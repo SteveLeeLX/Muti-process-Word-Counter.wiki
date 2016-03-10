@@ -90,6 +90,7 @@ siginfo_t:
 ### Demo code for realtime signal handler
 
 Sender
+
 ``` 
 int pid;
 union sigval value;
@@ -100,6 +101,7 @@ sigqueue(pid, SIGRTMIN, value);
 ```
 
 Receiver
+
 ``` 
 /* Signal handler */
 void myhandler(int signo, siginfo_t *info,
