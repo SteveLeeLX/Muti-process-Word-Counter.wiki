@@ -19,13 +19,13 @@ try this:
 
 `for (i=0;i<n;i++){ //n is the number of children`
 
-    `if (fork()==0){`
+    if (fork()==0){
 
-      `//child code`
+      //child code
 
-      `exit(0);}`
+      exit(0);}
 
-    `while (wait(&status)>0); //waits for all children`
+    while (wait(&status)>0); //waits for all children
 
 When _wait_ returns -1, we know what no child exists, meaning that all the children are done. However, the reason the last line doesn't only check for -1 is because other errors have other negative numbers. And you'd want to stop if there were other errors.
 
