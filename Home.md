@@ -1,4 +1,9 @@
-Welcome to the Muti-process-Word-Counter wiki!
+#status
+
+    int status; //allocated space
+    resultValue = wait(&status) //resultValue checks if there's errors. 
+                                //now status points to the exit of the child
+    printf("status: %d", status); //prints the status 
 
 # Wait
 
@@ -15,9 +20,9 @@ Usually _wait_ returns when a child exits.
 * **returns -1 when there is an error (when no child exists)**
 
 try this:
-`int status;`
 
-`for (i=0;i<n;i++){ //n is the number of children`
+    int status;
+    for (i=0;i<n;i++){ //n is the number of children
 
     if (fork()==0){
 
