@@ -1,3 +1,5 @@
+https://www.cs.rutgers.edu/~pxk/416/notes/c-tutorials/pipe.html
+
 #status
 
     int status; //allocated space
